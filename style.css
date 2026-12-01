@@ -1,0 +1,930 @@
+/* ==========================================================
+   Nacht van Zonnepit – gedeelde stijl
+   Alle waarden komen uit het Figma-bestand "DESIGN" (VEM Studio's).
+   Ontwerpbreedte: 962px, inhoud 866px met 48px marge.
+   ========================================================== */
+
+:root {
+    /* Kleuren (Figma) */
+    --nacht: #1c2541;          /* navigatie, paginakoppen, koppen */
+    --nacht-donker: #121933;   /* voettekst */
+    --geel: #f4b63f;           /* knoppen, teller, accenten */
+    --geel-zacht: #fcebc2;     /* sectie "knop onderaan" */
+    --creme: #fbf5e9;          /* achtergrond, afwisselende secties */
+    --creme-tekst: #f3ebdd;    /* tekst op donker */
+    --wit: #ffffff;
+    --oranje: #b9541a;         /* labels, cijfers, links */
+    --groen: #2f7d4f;          /* "Inschrijving gelukt" */
+    --tekst: #4a5068;          /* lopende tekst */
+    --lijn: #e8ddc7;           /* randen */
+
+    /* Lettertypes */
+    --font-kop: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-tekst: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Maten */
+    --inhoud: 866px;
+    --marge: 48px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-tekst);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--tekst);
+    background: var(--creme);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+/* Resets met :where() (specificiteit 0), zodat de sectie-afstanden onderaan ze kunnen overschrijven */
+:where(h1, h2, h3, p, ol, ul, dl) {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-kop);
+    font-weight: 600;
+    color: var(--nacht);
+}
+
+/* Koppen volgens Figma */
+h1 {
+    font-size: 46px;
+    line-height: 52px;
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+}
+
+h3 {
+    font-size: 21px;
+    line-height: 26px;
+}
+
+.container {
+    width: 100%;
+    max-width: calc(var(--inhoud) + 2 * var(--marge));
+    margin-inline: auto;
+    padding-inline: var(--marge);
+}
+
+.lijst-zonder-opmaak {
+    list-style: none;
+    padding: 0;
+}
+
+.visueel-verborgen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--geel);
+    color: var(--nacht);
+    padding: 8px 14px;
+    z-index: 100;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    left: 12px;
+    top: 12px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--geel);
+    outline-offset: 3px;
+}
+
+/* ---------- Label (bovenschrift) ---------- */
+.label {
+    display: block;
+    padding-block: 1px;
+    font-family: var(--font-tekst);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--oranje);
+}
+
+.label--geel { color: var(--geel); }
+.label--groen { color: var(--groen); }
+
+/* ---------- Knoppen (component "Knop") ---------- */
+.knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--geel);
+    color: var(--nacht);
+    font-family: var(--font-tekst);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.knop:hover {
+    background: #f7c766;
+}
+
+/* Stijl=Secundair op donker */
+.knop--omlijnd {
+    background: transparent;
+    color: var(--creme-tekst);
+    border: 1.5px solid var(--creme-tekst);
+}
+
+.knop--omlijnd:hover {
+    background: rgba(243, 235, 221, 0.1);
+}
+
+/* Stijl=Primair klein */
+.knop--klein {
+    padding: 10px 18px;
+    font-size: 14px;
+    line-height: 17px;
+}
+
+/* ---------- Pijl-link ---------- */
+.pijl-link {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 23px;
+    color: var(--oranje);
+    text-decoration: none;
+}
+
+.pijl-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Navigatie (component "Navigatie") ---------- */
+.site-header {
+    background: var(--nacht);
+    position: relative;
+    z-index: 20;
+}
+
+.site-header__binnen {
+    max-width: calc(var(--inhoud) + 2 * var(--marge));
+    margin-inline: auto;
+    min-height: 73px;
+    padding: 0 26px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    font-family: var(--font-tekst);
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--creme-tekst);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 23px;
+    display: flex;
+    gap: 14px;
+}
+
+.site-nav ul a {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--creme-tekst);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-nav ul a:hover {
+    color: var(--geel);
+}
+
+.site-nav ul a[aria-current="page"] {
+    color: var(--geel);
+    text-decoration: underline;
+}
+
+.site-nav .knop {
+    margin-left: auto;
+}
+
+.nav-toggle {
+    display: none;
+    margin-left: auto;
+    background: transparent;
+    color: var(--creme-tekst);
+    border: 1.5px solid var(--creme-tekst);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: 600 14px/1.2 var(--font-tekst);
+    cursor: pointer;
+}
+
+/* ---------- Secties ---------- */
+.sectie {
+    padding-block: 64px;
+}
+
+.sectie--wit { background: var(--wit); }
+.sectie--creme { background: var(--creme); }
+.sectie--geel-zacht { background: var(--geel-zacht); }
+
+/* Afstand tussen kop, tekst en blokken in een sectie: 14px.
+   :where() houdt de specificiteit op 0, zodat kaarten hun eigen afstand houden. */
+:where(.sectie) :where(h2 + p, h2 + .tekst, h2 + .info-lijst, h2 + .info-rij, h2 + .programma, h2 + .faq, h2 + .contact, p + .raster, p + .sponsor-raster, .label + .raster) {
+    margin-top: 14px;
+}
+
+.tekst p + p {
+    margin-top: 24px;
+}
+
+.groot {
+    font-size: 19px;
+    line-height: 29px;
+}
+
+.klein {
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.sectie--knop {
+    padding-block: 64px;
+    background: var(--geel-zacht);
+    text-align: center;
+}
+
+/* ---------- Paginakop ---------- */
+.paginakop {
+    background: var(--nacht);
+    padding-block: 72px;
+}
+
+.paginakop h1 {
+    color: var(--wit);
+}
+
+.paginakop p {
+    margin-top: 18px;
+    color: var(--creme-tekst);
+}
+
+.paginakop .foto {
+    margin-top: 18px;
+}
+
+/* ---------- Foto's ---------- */
+.foto {
+    width: 100%;
+    border-radius: 18px;
+    object-fit: cover;
+    background: #2a3150;
+}
+
+.foto--breed {
+    height: 262px;
+}
+
+/* ---------- Hero (home) ---------- */
+.hero {
+    background: var(--nacht);
+    padding-block: 80px 88px;
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 454px 360px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero__tekst {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hero .label {
+    padding-block: 0;
+}
+
+.hero h1 {
+    font-size: 64px;
+    line-height: 67px;
+    letter-spacing: -0.015em;
+    color: var(--wit);
+}
+
+.hero__intro {
+    font-size: 19px;
+    line-height: 29px;
+    color: var(--creme-tekst);
+}
+
+.hero__info p {
+    color: var(--creme-tekst);
+}
+
+.hero__info p + p {
+    margin-top: 2px;
+}
+
+.hero__info .hero__datum {
+    font-weight: 600;
+    line-height: 23px;
+    color: var(--geel);
+}
+
+.hero__acties {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 12px;
+}
+
+.hero .foto {
+    height: 380px;
+}
+
+/* ---------- Teller ---------- */
+.teller {
+    background: var(--geel);
+    padding-block: 72px;
+    text-align: center;
+    color: var(--nacht);
+}
+
+.teller .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.teller__bedrag {
+    font-family: var(--font-kop);
+    font-weight: 600;
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.teller__noot {
+    font-size: 13px;
+    line-height: 20px;
+}
+
+/* ---------- Kaarten ---------- */
+.raster {
+    display: grid;
+    gap: 16px;
+}
+
+.raster--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kaart {
+    background: var(--wit);
+    border: 1px solid var(--lijn);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.kaart > * + * {
+    margin-top: 8px;
+}
+
+.kaart > .pijl-link {
+    display: inline-block;
+}
+
+.kaart--groot {
+    padding: 28px;
+}
+
+.cijfer {
+    font-family: var(--font-kop);
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 48px;
+    letter-spacing: -0.01em;
+    color: var(--oranje);
+}
+
+.stap {
+    font-family: var(--font-kop);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--oranje);
+}
+
+/* ---------- Info-lijst (De avond, Contact) ---------- */
+.info-lijst {
+    display: grid;
+    grid-template-columns: 150px 304px;
+    column-gap: 16px;
+    row-gap: 12px;
+    align-content: start;
+}
+
+.info-lijst dt {
+    font-weight: 600;
+    line-height: 23px;
+    color: var(--nacht);
+}
+
+.info-lijst dd {
+    margin: 0;
+}
+
+.info-lijst .pijl-link {
+    display: inline;
+}
+
+.info-rij {
+    display: grid;
+    grid-template-columns: 470px 1fr;
+    gap: 24px;
+}
+
+.info-rij .foto {
+    height: 182px;
+}
+
+.contact {
+    display: flex;
+    justify-content: center;
+}
+
+/* ---------- Programma ---------- */
+.programma {
+    list-style: none;
+    padding: 0;
+    max-width: 680px;
+    border-top: 1px solid var(--lijn);
+}
+
+.programma li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    padding: 12px 0 9px;
+    border-bottom: 1px solid var(--lijn);
+}
+
+.programma strong {
+    font-weight: 600;
+    line-height: 23px;
+    color: var(--nacht);
+}
+
+.programma + .klein {
+    margin-top: 14px;
+}
+
+/* ---------- Formulier ---------- */
+.formulier {
+    max-width: 618px;
+}
+
+.formulier h2 + .veld,
+.formulier .visueel-verborgen + .veld {
+    margin-top: 14px;
+}
+
+.veld + .veld,
+.veld + .formulier__actie {
+    margin-top: 14px;
+}
+
+.veld input {
+    display: block;
+    width: 100%;
+    height: 50px;
+    padding: 0 13.5px;
+    background: var(--wit);
+    border: 1.5px solid var(--lijn);
+    border-radius: 10px;
+    font: 400 15px/1.6 var(--font-tekst);
+    color: var(--nacht);
+}
+
+.veld input::placeholder {
+    color: var(--tekst);
+    opacity: 0.75;
+}
+
+.veld input:focus {
+    outline: none;
+    border-color: var(--geel);
+}
+
+.veld input[aria-invalid="true"] {
+    border-color: var(--oranje);
+}
+
+.formulier__fout {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--oranje);
+}
+
+.formulier__actie {
+    display: block;
+}
+
+.formulier__melding {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border: 1.5px solid var(--oranje);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--oranje);
+}
+
+.formulier__melding[hidden] {
+    display: none;
+}
+
+.formulier__actie + .klein {
+    margin-top: 14px;
+}
+
+/* ---------- Bevestiging / 404 ---------- */
+.melding {
+    background: var(--wit);
+    padding-block: 64px;
+    text-align: center;
+}
+
+.melding .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.melding h1 {
+    margin-top: 14px;
+}
+
+.melding p {
+    margin-top: 15px;
+}
+
+.melding .knop {
+    margin-top: 14px;
+}
+
+.pagina-lijst {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+.pagina-lijst li + li {
+    margin-top: 4px;
+}
+
+.pagina-lijst a {
+    color: var(--nacht);
+}
+
+.pagina-lijst a:hover {
+    color: var(--oranje);
+}
+
+/* ---------- Sponsors ---------- */
+.sponsor-raster {
+    display: grid;
+    align-items: start;
+}
+
+.sponsor-raster--groot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sponsor-raster--klein {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px 11.5px;
+}
+
+.sponsor {
+    background: var(--wit);
+    border: 1px solid var(--lijn);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.sponsor__logo {
+    display: grid;
+    place-items: center;
+    height: 102px;
+    background: var(--creme);
+    border: 1.5px solid var(--lijn);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--tekst);
+}
+
+.sponsor__naam {
+    margin-top: 8px;
+    font-weight: 600;
+    line-height: 23px;
+    color: var(--nacht);
+}
+
+.sponsor-raster--klein .sponsor {
+    padding: 12px;
+}
+
+.sponsor-raster--klein .sponsor__logo {
+    height: 58px;
+}
+
+.sponsor-raster--klein .sponsor__naam {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--tekst);
+}
+
+.steun-kaart {
+    max-width: 698px;
+}
+
+/* ---------- Twee kolommen (Lichtpuntje) ---------- */
+.twee-kolommen {
+    display: grid;
+    grid-template-columns: 416px 418px;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.twee-kolommen .foto {
+    height: 222px;
+}
+
+:where(.sectie) :where(p + .pijl-link) {
+    display: inline-block;
+    margin-top: 14px;
+}
+
+/* ---------- Veelgestelde vragen ---------- */
+.faq {
+    max-width: 720px;
+    border-top: 1px solid var(--lijn);
+}
+
+.faq details {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--lijn);
+}
+
+.faq summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    font-weight: 600;
+    line-height: 23px;
+    color: var(--nacht);
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    flex: none;
+    width: 12px;
+    font-family: var(--font-kop);
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 26px;
+    color: var(--oranje);
+}
+
+.faq details[open] summary::after {
+    content: "\2212";
+}
+
+.faq details p {
+    margin-top: 6px;
+}
+
+/* ---------- Voettekst (component "Voettekst") ---------- */
+.site-footer {
+    background: var(--nacht-donker);
+    padding-block: 44px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--creme-tekst);
+}
+
+.site-footer__logo {
+    display: block;
+    font-family: var(--font-kop);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.site-footer p {
+    opacity: 0.8;
+}
+
+.site-footer p + p {
+    margin-top: 6px;
+}
+
+.site-footer p.site-footer__mail {
+    opacity: 1;
+}
+
+.site-footer a {
+    color: var(--geel);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================
+   Responsive (het Figma-ontwerp is desktop, 962px breed)
+   ========================================================== */
+@media (max-width: 960px) {
+    .nav-toggle {
+        display: inline-block;
+    }
+
+    .site-nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        background: var(--nacht);
+        padding: 8px 24px 24px;
+    }
+
+    .site-nav.is-open {
+        display: flex;
+    }
+
+    .site-nav ul {
+        flex-direction: column;
+        gap: 14px;
+        padding: 0;
+    }
+
+    .site-nav ul a {
+        font-size: 15px;
+    }
+
+    .site-nav .knop {
+        margin-left: 0;
+    }
+
+    .hero .container,
+    .twee-kolommen,
+    .info-rij {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .info-lijst {
+        grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --marge: 20px;
+    }
+
+    h1,
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .teller__bedrag {
+        font-size: 54px;
+    }
+
+    .hero {
+        padding-block: 56px;
+    }
+
+    .hero .container,
+    .twee-kolommen,
+    .info-rij {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .hero .foto {
+        height: 280px;
+    }
+
+    .raster--3,
+    .sponsor-raster--groot {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sponsor-raster--klein {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info-lijst {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 2px;
+    }
+
+    .info-lijst dd + dt {
+        margin-top: 10px;
+    }
+
+    .paginakop {
+        padding-block: 56px;
+    }
+
+    .sectie,
+    .melding,
+    .sectie--knop {
+        padding-block: 48px;
+    }
+}

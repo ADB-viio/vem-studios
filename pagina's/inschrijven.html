@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schrijf je ploeg in – Nacht van Zonnepit</title>
+    <meta name="description" content="Schrijf je ploeg in voor de Nacht van Zonnepit, zodat wij de tafels op voorhand kunnen indelen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+
+    <header class="site-header">
+        <div class="site-header__binnen">
+            <a class="logo" href="../index.html">Nacht van Zonnepit</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hoofdmenu">Menu</button>
+            <nav class="site-nav" id="hoofdmenu" aria-label="Hoofdmenu">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="het-verhaal.html">Het verhaal</a></li>
+                    <li><a href="de-avond.html">De avond</a></li>
+                    <li><a href="inschrijven.html" aria-current="page">Inschrijven</a></li>
+                    <li><a href="sponsors.html">Sponsors</a></li>
+                    <li><a href="lichtpuntje.html">Lichtpuntje</a></li>
+                    <li><a href="praktisch.html">Praktisch</a></li>
+                </ul>
+                <a class="knop knop--klein" href="inschrijven.html">Schrijf je ploeg in</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inhoud">
+        <section class="paginakop">
+            <div class="container">
+                <h1>Schrijf je ploeg in</h1>
+                <p>Een ploeg bestaat uit vrienden, familie of collega's die samen aan de avond deelnemen. Via deze pagina laat je ons weten wie er komt en met wie. Zo kunnen wij de tafels op voorhand indelen.</p>
+            </div>
+        </section>
+
+        <section class="sectie sectie--wit" aria-labelledby="werkwijze-titel">
+            <div class="container">
+                <h2 class="label" id="werkwijze-titel">Zo werkt het</h2>
+                <ol class="raster raster--3 lijst-zonder-opmaak">
+                    <li class="kaart">
+                        <p class="stap" aria-hidden="true">1</p>
+                        <p>Je vult het formulier in met de gegevens van je ploeg.</p>
+                    </li>
+                    <li class="kaart">
+                        <p class="stap" aria-hidden="true">2</p>
+                        <p>Je krijgt van ons een bevestiging.</p>
+                    </li>
+                    <li class="kaart">
+                        <p class="stap" aria-hidden="true">3</p>
+                        <p>Wij delen op voorhand de tafels in.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="sectie sectie--creme">
+            <div class="container">
+                <form class="kaart kaart--groot formulier" id="inschrijfformulier" action="verstuur-inschrijving.php" method="post" novalidate>
+                    <h2>Gegevens van je ploeg</h2>
+                    <p class="formulier__melding" id="formulier-melding" role="alert" hidden></p>
+                    <div class="visueel-verborgen" aria-hidden="true">
+                        <label for="website">Laat dit veld leeg</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div class="veld">
+                        <label class="visueel-verborgen" for="naam">Voornaam + familienaam</label>
+                        <input type="text" id="naam" name="naam" placeholder="Voornaam + familienaam" autocomplete="name" required>
+                    </div>
+                    <div class="veld">
+                        <label class="visueel-verborgen" for="email">E-mailadres</label>
+                        <input type="email" id="email" name="email" placeholder="E-mailadres" autocomplete="email" required>
+                    </div>
+                    <div class="veld">
+                        <label class="visueel-verborgen" for="leden">Naam van de leden</label>
+                        <input type="text" id="leden" name="leden" placeholder="Naam van de leden" required>
+                    </div>
+                    <div class="formulier__actie">
+                        <button class="knop" type="submit">Verstuur inschrijving</button>
+                    </div>
+                    <p class="klein">We gebruiken de gegevens van je ploeg enkel om de avond te organiseren, bijvoorbeeld om tafels in te delen. We geven ze niet door aan anderen.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span class="site-footer__logo">Nacht van Zonnepit</span>
+            <p>Nacht van Zonnepit is een initiatief van Feestcomité Nacht van Zonnepit vzw, Zonnedorp.</p>
+            <p>Zaterdag 12 december 2026, Parochiezaal De Zonnehof, Kerkstraat 14, Zonnedorp</p>
+            <p class="site-footer__mail"><a href="mailto:info@nachtvanzonnepit.be">info@nachtvanzonnepit.be</a></p>
+            <p>© 2026 Feestcomité Nacht van Zonnepit vzw</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
