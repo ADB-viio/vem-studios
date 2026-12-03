@@ -595,6 +595,23 @@ h3 {
     display: block;
 }
 
+.formulier__status {
+    margin-top: 10px;
+}
+
+.formulier__status[hidden] {
+    display: none;
+}
+
+.formulier__status--fout {
+    color: var(--oranje);
+}
+
+.knop:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
 .formulier__actie + .klein {
     margin-top: 14px;
 }

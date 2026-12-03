@@ -86,21 +86,65 @@ if (formulier) {
             // sessionStorage niet beschikbaar: de bevestiging toont dan de algemene tekst
         }
 
-        // Alles klopt: het formulier naar FormSubmit sturen, dat de mails verstuurt
-        const knop = formulier.querySelector('button[type="submit"]');
-        if (knop) {
-            knop.disabled = true;
-            knop.textContent = "Bezig met versturen…";
+        // Spamval ingevuld: een bot. Niets versturen, wel de bedankpagina tonen.
+        if (formulier.elements._honey && formulier.elements._honey.value) {
+            window.location.href = "inschrijving-verstuurd.html";
+            return;
         }
-        formulier.submit();
+
+        // Alles klopt: de inschrijving op de achtergrond naar FormSubmit sturen, dat de mail verstuurt.
+        // De bezoeker blijft op deze pagina tot FormSubmit antwoordt; dat kan even duren.
+        const knop = formulier.querySelector('button[type="submit"]');
+        const status = document.getElementById("formulier-status");
+        const toonStatus = (tekst, isFout) => {
+            if (!status) return;
+            status.textContent = tekst;
+            status.classList.toggle("formulier__status--fout", Boolean(isFout));
+            status.hidden = false;
+        };
+
+        knop.disabled = true;
+        knop.textContent = "Bezig met versturen…";
+        toonStatus("Even geduld, het versturen kan tot een halve minuut duren.", false);
+
+        const stop = new AbortController();
+        const tijdslimiet = setTimeout(() => stop.abort(), 45000);
+
+        fetch(formulier.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                _subject: formulier.elements._subject.value,
+                _template: formulier.elements._template.value,
+                naam: naam.value.trim(),
+                email: email.value.trim(),
+                leden: leden.value.trim()
+            }),
+            signal: stop.signal
+        })
+            .then((antwoord) => antwoord.json())
+            .then((resultaat) => {
+                if (String(resultaat.success) !== "true") {
+                    throw new Error(resultaat.message || "FormSubmit weigerde de inschrijving");
+                }
+                window.location.href = "inschrijving-verstuurd.html";
+            })
+            .catch(() => {
+                knop.disabled = false;
+                knop.textContent = "Verstuur inschrijving";
+                toonStatus("Het versturen is niet gelukt. Probeer het opnieuw of mail ons op info@nachtvanzonnepit.be.", true);
+            })
+            .finally(() => clearTimeout(tijdslimiet));
     });
 
     // Met de terugknop terugkomen: knop weer bruikbaar maken
     window.addEventListener("pageshow", (event) => {
         const knop = formulier.querySelector('button[type="submit"]');
+        const status = document.getElementById("formulier-status");
         if (event.persisted && knop) {
             knop.disabled = false;
             knop.textContent = "Verstuur inschrijving";
+            if (status) status.hidden = true;
         }
     });
 }
