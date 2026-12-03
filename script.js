@@ -93,7 +93,9 @@ if (formulier) {
         }
 
         // Alles klopt: de inschrijving op de achtergrond naar FormSubmit sturen, dat de mail verstuurt.
-        // De bezoeker blijft op deze pagina tot FormSubmit antwoordt; dat kan even duren.
+        // FormSubmit doet daar soms bijna een minuut over. Daarom wachten we maximaal 8 seconden
+        // op een antwoord. Duurt het langer, dan gaat de bezoeker al naar de bedankpagina en
+        // loopt het versturen op de achtergrond verder (keepalive).
         const knop = formulier.querySelector('button[type="submit"]');
         const status = document.getElementById("formulier-status");
         const toonStatus = (tekst, isFout) => {
@@ -105,24 +107,24 @@ if (formulier) {
 
         knop.disabled = true;
         knop.textContent = "Bezig met versturen…";
-        toonStatus("Even geduld, het versturen kan tot een halve minuut duren.", false);
+        toonStatus("Even geduld, we versturen je inschrijving.", false);
 
-        const stop = new AbortController();
-        const tijdslimiet = setTimeout(() => stop.abort(), 45000);
-
-        fetch(formulier.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        const verzoek = fetch(formulier.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
+            headers: { "Accept": "application/json" },
+            body: new URLSearchParams({
                 _subject: formulier.elements._subject.value,
                 _template: formulier.elements._template.value,
                 naam: naam.value.trim(),
                 email: email.value.trim(),
                 leden: leden.value.trim()
             }),
-            signal: stop.signal
-        })
-            .then((antwoord) => antwoord.json())
+            keepalive: true
+        }).then((antwoord) => antwoord.json());
+
+        const teLang = new Promise((klaar) => setTimeout(() => klaar({ success: "true", traag: true }), 8000));
+
+        Promise.race([verzoek, teLang])
             .then((resultaat) => {
                 if (String(resultaat.success) !== "true") {
                     throw new Error(resultaat.message || "FormSubmit weigerde de inschrijving");
@@ -133,8 +135,7 @@ if (formulier) {
                 knop.disabled = false;
                 knop.textContent = "Verstuur inschrijving";
                 toonStatus("Het versturen is niet gelukt. Probeer het opnieuw of mail ons op info@nachtvanzonnepit.be.", true);
-            })
-            .finally(() => clearTimeout(tijdslimiet));
+            });
     });
 
     // Met de terugknop terugkomen: knop weer bruikbaar maken
