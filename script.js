@@ -86,7 +86,7 @@ if (formulier) {
             // sessionStorage niet beschikbaar: de bevestiging toont dan de algemene tekst
         }
 
-        // Alles klopt: het formulier naar verstuur-inschrijving.php sturen, dat de mails verstuurt
+        // Alles klopt: het formulier naar FormSubmit sturen, dat de mails verstuurt
         const knop = formulier.querySelector('button[type="submit"]');
         if (knop) {
             knop.disabled = true;
@@ -103,16 +103,6 @@ if (formulier) {
             knop.textContent = "Verstuur inschrijving";
         }
     });
-
-    // Foutmelding tonen als het PHP-script terugstuurt met ?fout=...
-    const fout = new URLSearchParams(window.location.search).get("fout");
-    const melding = document.getElementById("formulier-melding");
-    if (fout && melding) {
-        melding.textContent = fout === "mail"
-            ? "Het versturen is niet gelukt. Probeer het later opnieuw of mail ons op info@nachtvanzonnepit.be."
-            : "Niet alle gegevens waren correct ingevuld. Controleer ze en probeer opnieuw.";
-        melding.hidden = false;
-    }
 }
 
 // ---------- Bevestigingspagina ----------

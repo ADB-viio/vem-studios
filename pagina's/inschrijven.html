@@ -64,12 +64,17 @@
 
         <section class="sectie sectie--creme">
             <div class="container">
-                <form class="kaart kaart--groot formulier" id="inschrijfformulier" action="verstuur-inschrijving.php" method="post" novalidate>
+                <form class="kaart kaart--groot formulier" id="inschrijfformulier" action="https://formsubmit.co/martijn.vanbrabant@leerling.viio.be" method="post" novalidate>
                     <h2>Gegevens van je ploeg</h2>
-                    <p class="formulier__melding" id="formulier-melding" role="alert" hidden></p>
                     <div class="visueel-verborgen" aria-hidden="true">
-                        <label for="website">Laat dit veld leeg</label>
-                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        <!-- Instellingen voor FormSubmit, de dienst die de inschrijving doormailt -->
+                        <input type="hidden" name="_subject" value="Nieuwe inschrijving voor de Nacht van Zonnepit">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_next" value="https://adb-viio.github.io/vem-studios/pagina%27s/inschrijving-verstuurd.html">
+                        <input type="hidden" name="_autoresponse" value="Bedankt, jullie inschrijving voor de Nacht van Zonnepit is ontvangen. Tot zaterdag 12 december 2026 in Parochiezaal De Zonnehof, Kerkstraat 14, Zonnedorp. De deuren gaan open om 18.00 uur.">
+                        <!-- Spamval: enkel bots vullen dit in -->
+                        <label for="honing">Laat dit veld leeg</label>
+                        <input type="text" id="honing" name="_honey" tabindex="-1" autocomplete="off">
                     </div>
                     <div class="veld">
                         <label class="visueel-verborgen" for="naam">Voornaam + familienaam</label>
@@ -86,7 +91,7 @@
                     <div class="formulier__actie">
                         <button class="knop" type="submit">Verstuur inschrijving</button>
                     </div>
-                    <p class="klein">We gebruiken de gegevens van je ploeg enkel om de avond te organiseren, bijvoorbeeld om tafels in te delen. We geven ze niet door aan anderen.</p>
+                    <p class="klein">We gebruiken de gegevens van je ploeg enkel om de avond te organiseren, bijvoorbeeld om tafels in te delen. Het formulier wordt verstuurd via FormSubmit. Verder geven we ze niet door aan anderen.</p>
                 </form>
             </div>
         </section>

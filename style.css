@@ -595,20 +595,6 @@ h3 {
     display: block;
 }
 
-.formulier__melding {
-    margin-top: 14px;
-    padding: 12px 15px;
-    border: 1.5px solid var(--oranje);
-    border-radius: 10px;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--oranje);
-}
-
-.formulier__melding[hidden] {
-    display: none;
-}
-
 .formulier__actie + .klein {
     margin-top: 14px;
 }
